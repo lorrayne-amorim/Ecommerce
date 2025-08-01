@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string("login", 100)->unique();
             $table->string("password", 255);
             $table->string("nome", 50);
-
+            
             $table->timestamps();
         });
     }
