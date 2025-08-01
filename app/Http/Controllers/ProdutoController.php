@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Categoria;
+use App\Models\Produto;
+
+class ProdutoController extends Controller
+{
+    public function index(Request $request){
+        $data = [];
+
+        //buscar todos produtos
+        $listaProdutos = Produto::all();
+        $data["lista"] = $listaProdutos;
+
+        return view("home", $data);
+    }
+
+    public function categoria(Request $request){
+        $data = [];
+
+        //SELECT * FROM categorias
+        $listaCategorias = Categoria::all();
+
+        //SELECT * FROM produtos limit 4
+        $listaProdutos = Produto::limit(4)->get();
+
+        $data["lista"] = $listaProdutos;
+        $data["listaCategoria"] = $listaCategorias;
+        return view("categoria", $data);
+    }
+}
